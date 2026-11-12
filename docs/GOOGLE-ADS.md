@@ -21,7 +21,7 @@ bash deploy/gen-ads-assets.sh           # gambar & logo
 | 1 | Akun Google Ads + metode pembayaran | Anda buat sendiri |
 | 2 | **Verifikasi advertiser** (wajib di Indonesia) | **Belum** |
 | 3 | Google Business Profile | Belum |
-| 4 | Tag konversi (WhatsApp click) | Belum |
+| 4 | Tag konversi (WhatsApp click) | **Terpasang (AW-18549040478)** |
 
 ### Verifikasi advertiser — ini yang paling sering memblokir
 

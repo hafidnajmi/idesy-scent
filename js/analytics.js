@@ -2,7 +2,7 @@
 //
 // Dipisah dari cart.js dengan sengaja: cart.js adalah logika keranjang
 // inquiry, analytics adalah telemetri. Mencampur keduanya berarti satu error
-//yntax di analytics mematikan keranjang.
+// syntax di analytics mematikan keranjang.
 //
 // Tracker diambil dari subdomain analytics, bukan host situs, supaya CSP
 // script-src bisa mengizinkan domain itu secara eksplisit dan skrip tetap
@@ -31,8 +31,22 @@
   s.setAttribute('data-host-url', HOST_URL);
   document.head.appendChild(s);
 })();
-// Global lead tracking helper for WhatsApp & consultation buttons
+
+// Global lead tracking helper for WhatsApp & consultation buttons (Meta Pixel, Umami, & Google Ads)
 window.trackWhatsAppLead = function(label) {
+  try {
+    if (typeof gtag === 'function') {
+      gtag('event', 'generate_lead', {
+        event_category: 'engagement',
+        event_label: label || 'WhatsApp Inquiry'
+      });
+      gtag('event', 'conversion', {
+        send_to: 'AW-18549040478'
+      });
+    }
+  } catch (e) {
+    console.debug('Google Ads conversion track error:', e);
+  }
   try {
     if (typeof fbq === 'function') {
       fbq('track', 'Lead', { content_name: label || 'WhatsApp Inquiry' });
