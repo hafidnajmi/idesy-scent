@@ -236,11 +236,30 @@
             class="py-16 md:py-24 px-6 md:px-16 bg-[#F7F3EC] border-b border-[#0D2A1D]/10 font-sans">
             <div class="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
-                <!-- Column 1: Feature Image Left (Radius 0 / rounded-none - 5 cols) -->
-                <div
-                    class="lg:col-span-5 relative overflow-hidden rounded-none shadow-xl border border-[#0D2A1D]/10 group">
-                    <img src="img/cerita-kami.webp" alt="Indoeasy Scent Aroma Indonesia"
-                        class="w-full h-[380px] md:h-[460px] object-cover group-hover:scale-105 transition-transform duration-700 rounded-none" />
+                <!-- Column 1: Feature Video Left (9:16 Portrait - Balanced with right column) -->
+                <div class="lg:col-span-5 flex justify-center items-center">
+                    <div class="relative w-full max-w-[300px] sm:max-w-[320px] md:max-w-[340px] aspect-[9/16] bg-[#F7F3EC] rounded-xl overflow-hidden shadow-2xl border border-[#0D2A1D]/10 group">
+                        <video id="cerita-kami-video"
+                            poster="img/video1-poster.webp"
+                            preload="metadata"
+                            playsinline
+                            controls
+                            class="w-full h-full object-contain rounded-xl bg-[#F7F3EC]"
+                            style="background-color: #F7F3EC;">
+                            <source src="img/video1.webm" type="video/webm">
+                            <source src="img/video1.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung pemutaran video.
+                        </video>
+                        <!-- Standard YouTube Style Play Button with Bootstrap Icon -->
+                        <button id="video-play-btn"
+                            type="button"
+                            aria-label="Putar Video Cerita Kami"
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-11 sm:w-20 sm:h-14 bg-black/70 hover:bg-[#FF0000] text-white rounded-2xl flex items-center justify-center shadow-2xl transition-all duration-300 backdrop-blur-sm group-hover:scale-110 cursor-pointer z-10 focus:outline-none">
+                            <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-white translate-x-0.5" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Column 2: Content Right (7 cols) -->
@@ -821,6 +840,29 @@
         setTimeout(() => {
             toggleWaPopup(true);
         }, 3500);
+
+        // Video Controls - Cerita Kami (Standard YouTube Experience)
+        (function () {
+            var video = document.getElementById('cerita-kami-video');
+            var playBtn = document.getElementById('video-play-btn');
+            if (!video || !playBtn) return;
+
+            playBtn.addEventListener('click', function () {
+                if (video.paused) {
+                    video.play();
+                }
+            });
+
+            video.addEventListener('play', function () {
+                playBtn.classList.add('opacity-0', 'pointer-events-none');
+                playBtn.classList.remove('opacity-100');
+            });
+
+            video.addEventListener('ended', function () {
+                playBtn.classList.remove('opacity-0', 'pointer-events-none');
+                playBtn.classList.add('opacity-100');
+            });
+        })();
     </script>
     <!-- Mobile Navigation Drawer Overlay -->
     <div id="mobile-drawer"
