@@ -306,6 +306,78 @@
             root.addEventListener('mouseenter', stopAuto);
             root.addEventListener('mouseleave', startAuto);
 
+            // Mouse drag & touch swipe support
+            var viewport = track.parentElement;
+            if (viewport) {
+                viewport.style.cursor = 'grab';
+                viewport.style.touchAction = 'pan-y';
+                var startX = 0;
+                var isDragging = false;
+                var dragDelta = 0;
+
+                track.querySelectorAll('img').forEach(function (img) {
+                    img.setAttribute('draggable', 'false');
+                });
+
+                function onDragStart(clientX) {
+                    isDragging = true;
+                    startX = clientX;
+                    dragDelta = 0;
+                    stopAuto();
+                    track.style.transition = 'none';
+                    viewport.style.cursor = 'grabbing';
+                }
+
+                function onDragMove(clientX) {
+                    if (!isDragging) return;
+                    dragDelta = clientX - startX;
+                    var visible = getVisibleCount();
+                    var baseShiftPct = (currentIndex * 100) / visible;
+                    var viewportWidth = viewport.offsetWidth || 1;
+                    var deltaPct = (dragDelta / viewportWidth) * 100;
+                    track.style.transform = 'translateX(calc(-' + baseShiftPct + '% + ' + deltaPct + '%))';
+                }
+
+                function onDragEnd() {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    viewport.style.cursor = 'grab';
+                    track.style.transition = '';
+                    var threshold = 40;
+                    if (dragDelta < -threshold) {
+                        goTo(currentIndex + 1);
+                    } else if (dragDelta > threshold) {
+                        goTo(currentIndex - 1);
+                    } else {
+                        update();
+                    }
+                    restartAuto();
+                }
+
+                viewport.addEventListener('mousedown', function (e) {
+                    if (e.button !== 0) return;
+                    e.preventDefault();
+                    onDragStart(e.clientX);
+                });
+                window.addEventListener('mousemove', function (e) {
+                    onDragMove(e.clientX);
+                });
+                window.addEventListener('mouseup', onDragEnd);
+
+                viewport.addEventListener('touchstart', function (e) {
+                    if (e.touches && e.touches.length === 1) {
+                        onDragStart(e.touches[0].clientX);
+                    }
+                }, { passive: true });
+                viewport.addEventListener('touchmove', function (e) {
+                    if (e.touches && e.touches.length === 1) {
+                        onDragMove(e.touches[0].clientX);
+                    }
+                }, { passive: true });
+                viewport.addEventListener('touchend', onDragEnd);
+                viewport.addEventListener('touchcancel', onDragEnd);
+            }
+
             var resizeTimer = null;
             window.addEventListener('resize', function () {
                 clearTimeout(resizeTimer);
